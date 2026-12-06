@@ -69,6 +69,7 @@ RUN docker-php-ext-install \
     intl \
     # Driver PDO para PostgreSQL (conexão com o banco de dados)
     pdo_pgsql \
+    pgsql \
     # Processamento de imagens (thumbnails, avatares de usuários)
     gd \
     # Cache de opcodes PHP (melhora performance de produção)
@@ -151,4 +152,9 @@ RUN a2enmod rewrite
 # COPY apache-moodle.conf /etc/apache2/sites-available/000-default.conf
 
 # Porta exposta pelo contêiner (mapeada para 8080 no host via docker-compose.yml)
+# Copia o script de inicialização automática do Moodle
+COPY entrypoint.sh /usr/local/bin/moodle-entrypoint.sh
+
+# Concede permissão de execução ao script
+RUN chmod +x /usr/local/bin/moodle-entrypoint.sh
 EXPOSE 80

@@ -1,0 +1,36 @@
+
+services:
+  moodle:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    entrypoint: ["/bin/bash", "/usr/local/bin/moodle-entrypoint.sh"]
+
+    ports:
+      - "80:80"
+
+    env_file:
+      - .env
+
+    environment:
+      - MOODLE_DATABASE_TYPE=pgsql
+      - MOODLE_DATABASE_HOST=${MOODLE_DATABASE_HOST}
+      - MOODLE_DATABASE_PORT_NUMBER=${MOODLE_DATABASE_PORT_NUMBER}
+      - MOODLE_DATABASE_NAME=${MOODLE_DATABASE_NAME}
+      - MOODLE_DATABASE_USER=${MOODLE_DATABASE_USER}
+      - MOODLE_DATABASE_PASSWORD=${MOODLE_DATABASE_PASSWORD}
+      - MOODLE_USERNAME=${MOODLE_USERNAME}
+      - MOODLE_PASSWORD=${MOODLE_PASSWORD}
+      - MOODLE_SITE_NAME=${MOODLE_SITE_NAME}
+      - MOODLE_WWWROOT=${MOODLE_WWWROOT}
+
+    volumes:
+      - moodle_data:/var/www/html
+      - moodle_www:/var/moodledata
+
+volumes:
+  moodle_data:
+  moodle_www:
