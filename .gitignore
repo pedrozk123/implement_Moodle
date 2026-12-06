@@ -46,7 +46,9 @@ web_modules/
 
 # TypeScript cache
 *.tsbuildinfo
-.kiro/
+.kiro/*
+!.kiro/specs/
+!.kiro/specs/**
 
 # Optional npm cache directory
 .npm
