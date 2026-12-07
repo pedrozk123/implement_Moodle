@@ -13,15 +13,15 @@ Todos os arquivos listados abaixo já têm seu contexto documentado no `design.m
   - As variáveis sensíveis não devem ter valor `default` declarado.
   - _Requisitos: 3.2, 8.1, 8.3_
 
-- [ ] 2. Espelhar as variáveis novas no módulo raiz (`variables.tf`)
+- [x] 2. Espelhar as variáveis novas no módulo raiz (`variables.tf`)
   - Acrescentar ao arquivo `terraform/variables.tf` as mesmas quatro variáveis (`moodle_username`, `moodle_password`, `moodle_site_name`, `repo_url`) com as mesmas restrições de `sensitive` e ausência de `default` para variáveis sensíveis.
   - _Requisitos: 7.1, 8.1_
 
-- [ ] 3. Criar `outputs.tf` do módulo compute
+- [x] 3. Criar `outputs.tf` do módulo compute
   - Criar o arquivo `terraform/modules/compute/outputs.tf` do zero com dois outputs: `public_ip` (valor `aws_instance.main.public_ip`) e `public_dns` (valor `aws_instance.main.public_dns`), ambos com `description` em português.
   - _Requisitos: 6.1, 6.2, 6.3_
 
-- [ ] 4. Criar `user_data.sh` completo
+- [x] 4. Criar `user_data.sh` completo
   - Criar o arquivo `terraform/modules/compute/user_data.sh` do zero implementando as 9 seções descritas no design:
     - **Seção 1:** cabeçalho com `#!/bin/bash`, `set -euo pipefail` e redirecionamento de stdout/stderr para `/var/log/user-data.log`.
     - **Seção 2:** criação e ativação de swap de 2 GB via `fallocate`, `mkswap`, `swapon` e entrada em `/etc/fstab`.
@@ -34,20 +34,20 @@ Todos os arquivos listados abaixo já têm seu contexto documentado no `design.m
     - **Seção 9:** registro da mensagem de conclusão com timestamp em `/var/log/user-data.log`.
   - _Requisitos: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 4.1, 4.2, 4.5, 4.6, 5.2_
 
-- [ ] 5. Adicionar `user_data` ao `aws_instance` no `main.tf` do módulo compute
+- [x] 5. Adicionar `user_data` ao `aws_instance` no `main.tf` do módulo compute
   - Modificar `terraform/modules/compute/main.tf` adicionando ao recurso `aws_instance.main` existente o atributo `user_data = templatefile("${path.module}/user_data.sh", { ... })` com as 9 variáveis mapeadas (`db_address`, `db_port`, `db_name`, `db_username`, `db_password`, `moodle_username`, `moodle_password`, `moodle_site_name`, `repo_url`) e o atributo `user_data_replace_on_change = false`.
   - Nenhum outro trecho do recurso existente deve ser alterado.
   - _Requisitos: 1.1, 2.1, 5.1_
 
-- [ ] 6. Adicionar bloco `module "compute"` e outputs raiz ao `main.tf` raiz
+- [x] 6. Adicionar bloco `module "compute"` e outputs raiz ao `main.tf` raiz
   - Modificar `terraform/main.tf` acrescentando o bloco `module "compute"` com `source = "./modules/compute"` e todos os argumentos conforme o design (incluindo `public_subnet_id = module.networking.public_subnet_ids[0]`, `app_security_group_id = module.networking.app_security_group_id`, `db_address = module.database.db_address`, `db_port = module.database.db_port`, `db_name = module.database.db_name`).
   - Acrescentar também os outputs raiz `moodle_public_ip` e `moodle_public_dns` referenciando `module.compute.public_ip` e `module.compute.public_dns`.
   - _Requisitos: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6_
 
-- [ ] 7. Checkpoint — verificar consistência dos arquivos Terraform
+- [x] 7. Checkpoint — verificar consistência dos arquivos Terraform
   - Garantir que todos os testes passam e que `terraform validate` retorna código de saída zero. Caso surjam dúvidas sobre dependências entre módulos, consultar o usuário antes de prosseguir.
 
-- [ ] 8. Corrigir verificação de exit code no `entrypoint.sh`
+- [x] 8. Corrigir verificação de exit code no `entrypoint.sh`
   - Modificar `docker/entrypoint.sh` substituindo o bloco de execução do instalador PHP pela versão com `if ! runuser -u www-data -- php admin/cli/install.php ... ; then ... exit 1; fi`, garantindo que qualquer exit code diferente de zero encerre o processo com falha antes de executar `apache2-foreground`.
   - Manter todos os argumentos existentes do instalador sem alteração.
   - _Requisitos: 4.4_
@@ -57,12 +57,12 @@ Todos os arquivos listados abaixo já têm seu contexto documentado no `design.m
     - O teste deve simular a execução do `entrypoint.sh` com um mock do instalador PHP que retorna o exit code gerado, e verificar que o processo encerra com código diferente de zero sem executar `apache2-foreground`.
     - **Valida: Requisito 4.4**
 
-- [ ] 9. Criar arquivo `.gitattributes` na raiz do repositório
+- [x] 9. Criar arquivo `.gitattributes` na raiz do repositório
   - Criar o arquivo `.gitattributes` na raiz do repositório (`c:\Users\pedro\implement_Moodle\.gitattributes`) com as regras: `*.sh text eol=lf`, `*.env text eol=lf`, `*.yml text eol=lf`, `*.yaml text eol=lf`, `*.tf text eol=lf`, `*.md text eol=lf`.
   - _Requisitos: 2.7_
 
-- [ ] 10. Implementar smoke tests e testes de propriedades
-  - [ ] 10.1 Implementar smoke tests estáticos em `tests/test_compute_smoke.py`
+- [x] 10. Implementar smoke tests e testes de propriedades
+  - [x] 10.1 Implementar smoke tests estáticos em `tests/test_compute_smoke.py`
     - Verificar que `terraform/modules/compute/variables.tf` declara `moodle_password` e `db_password` com `sensitive = true`.
     - Verificar que nenhuma das variáveis sensíveis possui `default` declarado.
     - Verificar que `terraform/modules/compute/outputs.tf` exporta `public_ip` e `public_dns`.
@@ -88,7 +88,7 @@ Todos os arquivos listados abaixo já têm seu contexto documentado no `design.m
     - O teste deve verificar que `public_ip` corresponde ao padrão `^(\d{1,3}\.){3}\d{1,3}$` e que `public_dns` é uma string não-vazia.
     - **Valida: Requisitos 6.1, 6.2**
 
-- [ ] 11. Checkpoint final — garantir que todos os testes passam
+- [x] 11. Checkpoint final — garantir que todos os testes passam
   - Garantir que todos os testes passam, que `terraform validate` retorna código zero e que nenhum arquivo `.sh` contém CRLF. Caso surjam dúvidas, consultar o usuário antes de encerrar.
 
 ## Notes
@@ -117,3 +117,17 @@ Todos os arquivos listados abaixo já têm seu contexto documentado no `design.m
   ]
 }
 ```
+
+## Registro de implementação
+
+- Task 1 executada com auxílio do Kiro.
+- Demais tarefas obrigatórias implementadas manualmente
+  com auxílio do ChatGPT.
+- Entrypoint utiliza set -e e marcador de instalação
+  para evitar instalações inconsistentes.
+- Terraform fmt, validate e plan executados com sucesso.
+- Suite de testes automatizados: 73 testes aprovados.
+- Testes de propriedades opcionais não executados.
+- Instalação automática e reinicialização testadas localmente.
+- Autenticação inicial apresentou falha intermitente.
+- Implantação real na AWS ainda não validada.
