@@ -34,3 +34,5 @@ services:
 volumes:
   moodle_data:
   moodle_www:
+
+# TODO: Configurar HTTPS antes de utilizar em producao.
