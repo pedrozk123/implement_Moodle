@@ -178,3 +178,6 @@ __pycache__/
 .pytest_cache/
 .hypothesis/
 
+# Relatorio local de investigacao com informacoes sensiveis
+docs/kiro-investigation.md
+
