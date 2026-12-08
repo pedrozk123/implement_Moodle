@@ -46,7 +46,9 @@ web_modules/
 
 # TypeScript cache
 *.tsbuildinfo
-.kiro/
+.kiro/*
+!.kiro/specs/
+!.kiro/specs/**
 
 # Optional npm cache directory
 .npm
@@ -72,7 +74,12 @@ web_modules/
 !.env.example
 
 # Terraform — arquivos sensíveis e de estado
+.terraform/
 *.tfvars
+*.tfvars.json
+*.tfstate
+*.tfstate.*
+*.tfplan
 terraform.tfstate
 terraform.tfstate.backup
 
@@ -164,3 +171,13 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# Ambiente virtual e cache Python
+.venv/
+__pycache__/
+.pytest_cache/
+.hypothesis/
+
+# Relatorio local de investigacao com informacoes sensiveis
+docs/kiro-investigation.md
+
